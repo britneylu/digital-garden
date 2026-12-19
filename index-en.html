@@ -5,387 +5,197 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>jiliguLU-ing</title>
-    <link rel="icon" type="image/png" href="./static/images/style/favicon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="./static/images/style/favicon.png?v=2">
     <link rel="stylesheet" href="./static/css/style.css">
+    <link rel="stylesheet" href="./static/css/about.css">
+    <link rel="stylesheet" href="./static/css/cards.css">
+    <link rel="stylesheet" href="./static/css/movies.css">
+    <link rel="stylesheet" href="./static/css/quotes.css">
+    <link rel="stylesheet" href="./static/css/food.css">
+    <link rel="stylesheet" href="./static/css/music.css">
+    <link rel="stylesheet" href="./static/css/player.css">
+    <link rel="stylesheet" href="./static/css/photos.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
+    <!-- Deferred scripts run in order. Load shared helpers before data, then the scripts that render it. -->
+    <script defer src="./static/js/site.js"></script>
+    <script defer src="./static/js/about.js"></script>
+    <script defer src="./static/js/card-filters.js"></script>
+    <script defer src="./static/data/movies.js"></script>
+    <script defer src="./static/js/movies.js"></script>
+    <script defer src="./static/data/quotes.js"></script>
+    <script defer src="./static/js/quotes.js"></script>
+    <script defer src="./static/data/music.js"></script>
+    <script defer src="./static/js/music.js"></script>
+    <script defer src="./static/js/player.js"></script>
+    <script defer src="./static/js/photos.js"></script>
+</head>
+<body>
     <!-- Language Switch -->
     <div class="lang-switch">
-        <a href="index.html">中文 (Chinese)</a>
+        <a href="index.html">中文</a>
     </div>
-</head>
-
-<body>
 
     <!-- Header -->
     <header>
         <h1>jiliguLU-ing</h1>
-        <p>Welcome to my digital garden<br>
-            Not a rigid archive, but a place where ideas take root and memories bloom—a collection of everyday fragments.</p>
-        <!-- Info button -->
+        <p>Welcome to my digital garden<br>Little moments, favorite things, and ideas taking root.</p>
+
         <button id="openReadme" class="info-btn">
             <i class="fa-solid fa-circle-info"></i> About
         </button>
     </header>
 
     <!-- About This Site (info) -->
-    <div id="readmeModal" class="modal">
+    <dialog id="readmeModal" class="modal" aria-labelledby="about-title">
         <div class="modal-content">
-            <span class="close">&times;</span>
-            <h2>My Digital Garden</h2>
-            <!-- <p>Take a stroll online: <a href="https://britneylu.github.io/digital-garden/" target="_blank">Click
-                    here</a></p> -->
-
-            <p>Welcome to my <strong>little digital garden</strong>
-                This isn’t some history textbook—just a place where I plant small fragments and pass sparks of
-                inspiration:</p>
-
-            <ul>
-                <li>Dramas, movies, and variety shows I’ve watched</li>
-                <li>Quotes that hit me (bilingual—double the vibes)</li>
-                <li>Foods I can’t stop thinking about</li>
-                <li>Songs I have on endless loop</li>
-                <li>A photo wall for moods and moments</li>
+            <div class="about-banner">
+                <button class="close" aria-label="Close">&times;</button>
+                <h2 id="about-title">My Digital Garden</h2>
+            </div>
+            <p>Welcome to my little digital garden! Here’s what I’ve been collecting lately.</p>
+            <ul class="garden-index">
+                <li><a href="#movies"><span>Dramas, movies, and variety shows I’ve watched</span></a></li>
+                <li><a href="#quotes"><span>Quotes that hit me (bilingual—double the vibes)</span></a></li>
+                <li><a href="#food"><span>Foods I can’t stop thinking about</span></a></li>
+                <li><a href="#music"><span>Songs I have on endless loop</span></a></li>
+                <li><a href="#photo-wall"><span>A photo wall for moods and moments</span></a></li>
             </ul>
-
-            <h3>Project Snapshot</h3>
-            <p>This is a website built with <b>HTML + CSS + JS</b>:</p>
-            <ul>
-                <li><b>No frameworks</b>, built from scratch (okay, AI gave me a little nudge)</li>
-                <li><b>Updated whenever</b>—I write as inspiration comes</li>
-            </ul>
+            <details class="about-project">
+                <summary>How I built this garden</summary>
+                <p>This is a website built with <b>HTML + CSS + JS</b>:</p>
+                <ul>
+                    <li><b>No frameworks</b>, built from scratch (okay, AI gave me a little nudge)</li>
+                    <li><b>Updated whenever</b>—I write as inspiration comes</li>
+                </ul>
+            </details>
 
             <p>Think of it like a small backyard: today I plant a tomato, tomorrow I'll scatter some flower seeds—slowly
                 growing, day by day.</p>
 
             <blockquote>
-                <b>> Own lane, own race, own pace.</b><br>
+                <b>Own lane, own race, own pace.</b><br>
             </blockquote>
         </div>
-    </div>
-
-    <script>
-        const modal = document.getElementById("readmeModal");
-        const btn = document.getElementById("openReadme");
-        const span = document.querySelector(".close");
-
-        btn.onclick = function () {
-            modal.style.display = "block";
-        }
-
-        span.onclick = function () {
-            modal.style.display = "none";
-        }
-
-        window.onclick = function (event) {
-            if (event.target == modal) {
-                modal.style.display = "none";
-            }
-        }
-    </script>
+    </dialog>
 
     <!-- Navigation -->
     <nav>
-        <a href="#movies">Films</a>
-        <a href="#quotes">Quotes</a>
-        <a href="#food">Food</a>
-        <a href="#music">Music</a>
-        <a href="#photo-wall">Photo Wall</a>
+        <a href="#movies"><i aria-hidden="true" class="fa-solid fa-film"></i>Films</a>
+        <a href="#quotes"><i aria-hidden="true" class="fa-solid fa-quote-left"></i>Quotes</a>
+        <a href="#food"><i aria-hidden="true" class="fa-solid fa-utensils"></i>Food</a>
+        <a href="#music"><i aria-hidden="true" class="fa-solid fa-music"></i>Music</a>
+        <a href="#photo-wall"><i aria-hidden="true" class="fa-solid fa-camera"></i>Photo Wall</a>
     </nav>
 
     <!-- Movies Section -->
     <section id="movies">
         <h2>Films</h2>
         <div id="movie-types" class="card-container">
-            <div class="type-card" onclick="showMovieCategory('tv')">
-                <h3>Dramas</h3>
-            </div>
-            <div class="type-card" onclick="showMovieCategory('movie')">
-                <h3>Movies</h3>
-            </div>
-            <div class="type-card" onclick="showMovieCategory('show')">
-                <h3>Shows</h3>
-            </div>
+            <button class="type-card" data-category="tv"><img src="./static/images/style/television.png" alt="">Dramas</button>
+            <button class="type-card" data-category="movie"><img src="./static/images/style/clapper.png" alt="">Movies</button>
+            <button class="type-card" data-category="show"><img src="./static/images/style/microphone.png" alt="">Shows</button>
         </div>
 
-        <div id="movie-content" class="card-container" style="display:none;">
+        <div id="movie-content" hidden>
             <!-- JS will fill content -->
         </div>
     </section>
-
-    <script>
-        const movieData = {
-            tv: [
-                { name: 'The Best Thing', rating: '★★★★★', comment: 'My all-time favorite drama! So healing, and the cast chemistry is unbeatable.', img: './static/images/ying_shi/ai_ni_img.png' },
-                { name: 'The Residence', rating: '★★★★☆', comment: 'Tightly written, suspenseful but hilarious. You’ll never guess the ending.', img: './static/images/ying_shi/the_residence.jpeg' },
-                { name: 'When Life Gives You Tangerines', rating: '★★★★★', comment: 'Not usually into period dramas, but this one was well written. I cried every episode.', img: './static/images/ying_shi/when_life_gives_you_tangerines.png' },
-                { name: 'The First Frost', rating: '★★★☆☆', comment: 'If not for the leads, I would’ve dropped it. Plot is weak, both characters lack communication.', img: './static/images/ying_shi/nan_hong.png' },
-                { name: 'The White Lotus', rating: '★★★★☆', comment: 'Great show, the intro theme is addictive. Tanya is my fave—chaotic rich woman energy.', img: './static/images/ying_shi/the_white_lotus.jpg' },
-                { name: 'Blossom', rating: '★★★★★', comment: 'The General wins it all. Iconic.', img: './static/images/ying_shi/jiu_chon_zi.jpeg' },
-                { name: 'Legend of The Female General', rating: '★★★★★', comment: 'I love the moon, but the moon doesn’t know.', img: './static/images/ying_shi/jin_yue_ru_ge.png' },
-                { name: 'Love\'s Ambition', rating: '★★★★☆', comment: 'Really recommend this! The first half is def more interesting than the second half tho.', img: './static/images/ying_shi/xu_wo_yao_yan.jpg' }
-            ],
-            movie: [
-                { name: 'Lost in the Stars', rating: '★★★★☆', comment: 'The ending was shocking—I did not see that coming.', img: './static/images/ying_shi/xiao_shi_de_ta.png' },
-                { name: 'Hi, Mom', rating: '★★★☆☆', comment: 'Felt average overall, but the last 30 minutes made me cry.', img: './static/images/ying_shi/ni_hao_li_huan_ying.jpg' },
-                { name: 'No More Bets', rating: '★★★★☆', comment: 'Loved the scene where Cai helped Anna escape. A fraud thriller with a hint of romance.', img: './static/images/ying_shi/gu_zhu_yi_zhi.jpg' }
-            ],
-            show: [
-                { name: 'Divas Hit the Road: Silk Road', rating: '★★★★★', comment: 'The group dynamics is crazy good!', img: './static/images/ying_shi/hua_shao_img.jpg' },
-                { name: 'Sherlock', rating: '★★★★★', comment: 'Each case is based on real-life issues. Women’s strength shines every episode.', img: './static/images/ying_shi/nv_zhi_tui_li_she.png' },
-                { name: 'Heart Signal', rating: '★★★★☆', comment: 'Never missed a season. Too many love triangles, but I recently I have benn shipping LeYuan CP to much. They must be real!', img: './static/images/ying_shi/xin_dong_de_xin_hao.png' },
-                { name: 'Earth Arcade', rating: '★★★★★', comment: 'Funniest Korean variety show ever! I laugh like a fool every episode. The random dance challenge is always insane.', img: './static/images/ying_shi/biong_biong.png' }
-            ]
-        };
-
-        function showMovieCategory(category) {
-            const typesDiv = document.getElementById('movie-types');
-            const contentDiv = document.getElementById('movie-content');
-            typesDiv.style.display = 'none';
-            contentDiv.style.display = 'block';
-            contentDiv.innerHTML = '';
-
-            const backBtn = document.createElement('button');
-            backBtn.innerHTML = '<i class="fa-solid fa-chevron-left"></i> Back to categories';
-            backBtn.className = 'back-btn';
-            backBtn.onclick = () => {
-                contentDiv.style.display = 'none';
-                typesDiv.style.display = 'flex';
-            };
-            contentDiv.appendChild(backBtn);
-
-            const wrapper = document.createElement('div');
-            wrapper.className = 'card-container';
-            contentDiv.appendChild(wrapper);
-
-            movieData[category].forEach(item => {
-                const card = document.createElement('div');
-                card.className = 'card';
-                card.innerHTML = `
-            <img src="${item.img}" alt="${item.name}">
-            <h3>${item.name}</h3>
-            <p>Rating: ${item.rating}</p>
-            <p>Notes: ${item.comment}</p>
-        `;
-                wrapper.appendChild(card);
-            });
-        }
-    </script>
 
     <!-- Quotes Section -->
     <section id="quotes">
         <h2>Quotes</h2>
 
         <!-- Random Quotes -->
-        <div id="random-quote-box" style="
-            background: #fff;
-            border: 1.5px solid #e4e0d8;
-            border-radius: 12px;
-            padding: 24px 28px;
-            margin-bottom: 24px;
-            box-shadow: 0 2px 12px rgba(74,123,212,0.10);
-            /* max-width: 480px; */
-            max-width: 100%;
-            position: relative;
-            overflow: hidden;
-        ">
-            <div style="
-                position:absolute; top:-8px; left:10px;
-                font-size:72px; color:#e8eef9;
-                font-family:Georgia,serif; line-height:1;
-                pointer-events:none;
-            ">"</div>
-            <p id="rq-chinese" style="font-size:18px;font-weight:600;margin:0 0 10px;color:#2a2a35;position:relative;"></p>
-            <p id="rq-english" style="font-style:italic;color:#6b6b7e;font-size:15px;margin:0;position:relative;"></p>
-            <button onclick="showRandomQuote()" style="
-                margin-top: 16px;
-                padding: 7px 18px;
-                background: #4a7bd4;
-                color: #fff;
-                border: none;
-                border-radius: 20px;
-                font-size: 14px;
-                font-weight: 600;
-                cursor: pointer;
-                transition: background 0.2s;
-                position: relative;
-            " onmouseover="this.style.background='#6b95db'"
-               onmouseout="this.style.background='#4a7bd4'">
-                🔀 Shuffle
-            </button>
+        <div id="random-quote-box">
+            <div aria-live="polite" aria-atomic="true">
+                <p id="rq-chinese" lang="zh-CN"></p>
+                <p id="rq-english" lang="en"></p>
+            </div>
+            <div class="quote-actions">
+                <button id="shuffle-quote"><i class="fa-solid fa-shuffle" aria-hidden="true"></i> Shuffle</button>
+                <button aria-controls="all-quotes" aria-expanded="false">See all</button>
+                <label class="quote-motion" hidden><input type="checkbox"> Pause motion</label>
+            </div>
         </div>
 
-        <button onclick="toggleQuotes(this)" style="
-            padding: 7px 18px;
-            background: #fff;
-            color: #4a7bd4;
-            border: 1.5px solid #4a7bd4;
-            border-radius: 20px;
-            font-size: 14px;
-            font-weight: 600;
-            cursor: pointer;
-            margin-bottom: 16px;
-            transition: all 0.2s;
-        " onmouseover="this.style.background='#e8eef9'"
-        onmouseout="this.style.background='#fff'">
-            See all <i class="fa-solid fa-chevron-down"></i>
-        </button>
-
-        <div class="quote-container" id="all-quotes" style="display:none;">
-            <div class="quote-card">
-                <p class="chinese">不要因为别人交卷了，就乱写答案。</p>
-                <p class="english">Move at your own pace, on your own path. Your lane, your race, your pace.</p>
-            </div>
-            <div class="quote-card">
-                <p class="chinese">分享，是把多余的给出去，而不是把必需的交出去。</p>
-                <p class="english">Sharing is giving what you have extra, not what you need.</p>
-            </div>
-            <div class="quote-card">
-                <p class="chinese">车到山头必有路，船到桥头自然直。</p>
-                <p class="english">Where there‘s a will, there’s a way.</p>
-            </div>
-            <div class="quote-card">
-                <p class="chinese">懂事的孩子没糖吃，懂事只换来被忽视。</p>
-                <p class="english">The ones who understand ask for less—and receive even less.</p>
-            </div>
-            <div class="quote-card">
-                <p class="chinese">好事总发生在下一个转弯。</p>
-                <p class="english">The best surprises always happen at the next turn.</p>
-            </div>
-            <div class="quote-card">
-                <p class="chinese">顺其自然，不必刻意迎合，只求顺从内心。</p>
-                <p class="english">Flow with life, not approval.</p>
-            </div>
-            <div class="quote-card">
-                <p class="chinese">心要像门一样，开合有度 进退自如。</p>
-                <p class="english">Hold your heart like a door—open, close, and move with ease, as life calls for it.</p>
-            </div>
-            <div class="quote-card">
-                <p class="chinese">人生注定不圆满，遗憾才是常态。</p>
-                <p class="english">Life is destined to be imperfect; regrets are its constant companion.</p>
-            </div>
-            <div class="quote-card">
-                <p class="chinese">成年人的世界，只筛选，不教育；只选择，不改变。</p>
-                <p class="english">As adults, we don't change people—we choose who to keep around.</p>
-            </div>
-            <div class="quote-card">
-                <p class="chinese">没有正确的选择，要让选择变正确。</p>
-                <p class="english">There’s no perfect choice—you make your choice right.</p>
-            </div>
+        <div class="quote-container" id="all-quotes" role="region" aria-label="Quote collection" tabindex="0" hidden></div>
     </section>
-
-    <script>
-        function toggleQuotes(btn) {
-            const box = document.getElementById('all-quotes');
-            const isHidden = box.style.display === 'none';
-            box.style.display = isHidden ? 'flex' : 'none';
-            btn.innerHTML = isHidden 
-                ? 'Hide <i class="fa-solid fa-chevron-up"></i>' 
-                : 'See all <i class="fa-solid fa-chevron-down"></i>';
-        }
-    </script>
-
-    <script>
-        const allQuotes = [
-            { zh: '不要因为别人交卷了，就乱写答案。', en: 'Move at your own pace, on your own path. Your lane, your race, your pace.' },
-            { zh: '分享，是把多余的给出去，而不是把必需的交出去。', en: 'Sharing is giving what you have extra, not what you need.' },
-            { zh: '车到山头必有路，船到桥头自然直。', en: "Where there's a will, there's a way." },
-            { zh: '懂事的孩子没糖吃，懂事只换来被忽视。', en: 'The ones who understand ask for less—and receive even less.' },
-            { zh: '好事总发生在下一个转弯。', en: 'The best surprises always happen at the next turn.' },
-            { zh: '顺其自然，不必刻意迎合，只求顺从内心。', en: 'Flow with life, not approval.' },
-            { zh: '心要像门一样，开合有度 进退自如。', en: 'Hold your heart like a door—open, close, and move with ease, as life calls for it.' },
-            { zh: '人生注定不圆满，遗憾才是常态。', en: "Life is destined to be imperfect; regrets are its constant companion." },
-            { zh: '成年人的世界，只筛选，不教育；只选择，不改变。', en: "As adults, we don't change people—we choose who to keep around." },
-            { zh: '没有正确的选择，要让选择变正确。', en: "There's no perfect choice—you make your choice right." }
-        ];
- 
-        let lastIndex = -1;
-        function showRandomQuote() {
-            let idx;
-            do { idx = Math.floor(Math.random() * allQuotes.length); } while (idx === lastIndex);
-            lastIndex = idx;
-            const q = allQuotes[idx];
-            const zh = document.getElementById('rq-chinese');
-            const en = document.getElementById('rq-english');
-            zh.style.opacity = 0; en.style.opacity = 0;
-            setTimeout(() => {
-                zh.textContent = q.zh;
-                en.textContent = q.en;
-                zh.style.transition = en.style.transition = 'opacity 0.3s';
-                zh.style.opacity = 1; en.style.opacity = 1;
-            }, 150);
-        }
-        showRandomQuote(); // show one on load
-    </script>
 
     <!-- Food Section -->
     <section id="food">
         <h2>Food</h2>
 
-        <a href="https://beliapp.co/app/britneyluuu" target="_blank" style="
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 7px 16px;
-            background: #fff;
-            color: #4a7bd4;
-            border: 1.5px solid #4a7bd4;
-            border-radius: 20px;
-            font-size: 14px;
-            font-weight: 600;
-            text-decoration: none;
-            margin-bottom: 16px;
-            transition: background 0.2s;
-        " onmouseover="this.style.background='#e8eef9'"
-        onmouseout="this.style.background='#fff'">
-            🍴 View my Beli
-        </a>
-        
-        <div class="card-container">
-            <div class="card">
-                <h3><a href="https://maps.app.goo.gl/rnVCYeFLPnk68pjcA" target="_blank">Chu Shang Spicy <i
-                            class="fa-solid fa-arrow-up-right-from-square"></i></a></h3>
-                <p>Type: Chinese</p>
-                <p>Rating: ★★★★★</p>
-                <p>Note: Friends, promise me you must go try the mala tang when you’re in Philly.</p>
-            </div>
-            <div class="card">
-                <h3><a href="https://maps.app.goo.gl/2UB645ChK5HBfbdG9" target="_blank">Dubu <i
-                            class="fa-solid fa-arrow-up-right-from-square"></i></a></h3>
-                <p>Type: Korean</p>
-                <p>Rating: ★★★★★</p>
-                <p>Note: Order anything—it’s all solid and safe.</p>
-            </div>
-            <div class="card">
-                <h3><a href="https://maps.app.goo.gl/eErHbX4RPvxfhCBB8" target="_blank">Yi Pin <i
-                            class="fa-solid fa-arrow-up-right-from-square"></i></a></h3>
-                <p>Type: Chinese</p>
-                <p>Rating: ★★★★☆</p>
-                <p>Note: Must try the crispy sweet corn and beef/tripe in chili sauce.</p>
-            </div>
-            <div class="card">
-                <h3><a href="https://maps.app.goo.gl/CYtsEizsg5rTc9L58" target="_blank">CHICHA San Chen <i
-                            class="fa-solid fa-arrow-up-right-from-square"></i></a></h3>
-                <p>Type: Drinks/Dessert</p>
-                <p>Rating: ★★★★☆</p>
-                <p>Note: Strong tea flavor—just the way I like it.</p>
-            </div>
-            <div class="card">
-                <h3><a href="https://maps.app.goo.gl/ZvWGXsqVFAEJBH7s9" target="_blank">Molly Tea <i
-                            class="fa-solid fa-arrow-up-right-from-square"></i></a></h3>
-                <p>Type: Drinks/Dessert</p>
-                <p>Rating: ★★★★☆</p>
-                <p>Note: Highly recommend White Champaca Milk Tea (the black cup one) with 30% sugar. Others taste
-                    similar.</p>
-            </div>
-            <div class="card">
-                <h3><a href="https://maps.app.goo.gl/CP89cUnvMiGGqmug8" target="_blank">The Parlor Dim Sum <i
-                            class="fa-solid fa-arrow-up-right-from-square"></i></a></h3>
-                <p>类型: Cantonese</p>
-                <p>评分: ★★★★★</p>
-                <p>备注: Large portions, taste is decent. Trio platter is the best. </p>
-            </div>
+        <a class="beli-link" href="https://beliapp.co/app/britneyluuu" target="_blank" rel="noopener">View my Beli</a>
+        <!-- Each restaurant uses its cuisine label for filtering and --dish to select its pixel icon. -->
+        <div class="picnic">
+            <article class="food-note">
+                <div class="food-heading">
+                    <span class="food-icon" aria-hidden="true" style="--dish: 0.0000%"></span>
+                    <h3><a href="https://maps.app.goo.gl/rnVCYeFLPnk68pjcA" target="_blank" rel="noopener">Chu Shang Spicy <i class="fa-solid fa-location-dot" aria-hidden="true"></i></a></h3>
+                </div>
+                <div class="food-details">
+                    <span class="cuisine">Chinese</span>
+                    <div class="pixel-rating" role="img" aria-label="Rating 5/5"><span></span><span></span><span></span><span></span><span></span></div>
+                </div>
+                <p>Friends, promise me you must go try the mala tang when you’re in Philly.</p>
+            </article>
+            <article class="food-note">
+                <div class="food-heading">
+                    <span class="food-icon" aria-hidden="true" style="--dish: 16.6667%"></span>
+                    <h3><a href="https://maps.app.goo.gl/2UB645ChK5HBfbdG9" target="_blank" rel="noopener">Dubu <i class="fa-solid fa-location-dot" aria-hidden="true"></i></a></h3>
+                </div>
+                <div class="food-details">
+                    <span class="cuisine">Korean</span>
+                    <div class="pixel-rating" role="img" aria-label="Rating 5/5"><span></span><span></span><span></span><span></span><span></span></div>
+                </div>
+                <p>Order anything—it’s all solid and safe.</p>
+            </article>
+            <article class="food-note">
+                <div class="food-heading">
+                    <span class="food-icon" aria-hidden="true" style="--dish: 33.3333%"></span>
+                    <h3><a href="https://maps.app.goo.gl/eErHbX4RPvxfhCBB8" target="_blank" rel="noopener">Yi Pin <i class="fa-solid fa-location-dot" aria-hidden="true"></i></a></h3>
+                </div>
+                <div class="food-details">
+                    <span class="cuisine">Chinese</span>
+                    <div class="pixel-rating" role="img" aria-label="Rating 4/5"><span></span><span></span><span></span><span></span><span class="empty"></span></div>
+                </div>
+                <p>Must try the crispy sweet corn and beef/tripe in chili sauce.</p>
+            </article>
+            <article class="food-note">
+                <div class="food-heading">
+                    <span class="food-icon" aria-hidden="true" style="--dish: 50.0000%"></span>
+                    <h3><a href="https://maps.app.goo.gl/CYtsEizsg5rTc9L58" target="_blank" rel="noopener">CHICHA San Chen <i class="fa-solid fa-location-dot" aria-hidden="true"></i></a></h3>
+                </div>
+                <div class="food-details">
+                    <span class="cuisine">Drinks/Dessert</span>
+                    <div class="pixel-rating" role="img" aria-label="Rating 4/5"><span></span><span></span><span></span><span></span><span class="empty"></span></div>
+                </div>
+                <p>Strong tea flavor—just the way I like it.</p>
+            </article>
+            <article class="food-note">
+                <div class="food-heading">
+                    <span class="food-icon" aria-hidden="true" style="--dish: 66.6667%"></span>
+                    <h3><a href="https://maps.app.goo.gl/ZvWGXsqVFAEJBH7s9" target="_blank" rel="noopener">Molly Tea <i class="fa-solid fa-location-dot" aria-hidden="true"></i></a></h3>
+                </div>
+                <div class="food-details">
+                    <span class="cuisine">Drinks/Dessert</span>
+                    <div class="pixel-rating" role="img" aria-label="Rating 4/5"><span></span><span></span><span></span><span></span><span class="empty"></span></div>
+                </div>
+                <p>Highly recommend White Champaca Milk Tea (the black cup one) with 30% sugar. Others taste similar.</p>
+            </article>
+            <article class="food-note">
+                <div class="food-heading">
+                    <span class="food-icon" aria-hidden="true" style="--dish: 83.3333%"></span>
+                    <h3><a href="https://maps.app.goo.gl/CP89cUnvMiGGqmug8" target="_blank" rel="noopener">The Parlor Dim Sum <i class="fa-solid fa-location-dot" aria-hidden="true"></i></a></h3>
+                </div>
+                <div class="food-details">
+                    <span class="cuisine">Chinese</span>
+                    <div class="pixel-rating" role="img" aria-label="Rating 5/5"><span></span><span></span><span></span><span></span><span></span></div>
+                </div>
+                <p>Large portions, taste is decent. Trio platter is the best.</p>
+            </article>
         </div>
     </section>
 
@@ -393,222 +203,84 @@
     <section id="music">
         <h2>Music (on LoOp)</h2>
         <div id="music-types" class="card-container">
-            <div class="type-card" onclick="showMusicCategory('rnb')">
-                <h3>rnb</h3>
-            </div>
-            <div class="type-card" onclick="showMusicCategory('kpop')">
-                <h3>kpop</h3>
-            </div>
-            <div class="type-card" onclick="showMusicCategory('cpop')">
-                <h3>cpop</h3>
-            </div>
+            <button class="type-card" data-category="rnb"><img src="./static/images/style/headphones.png" alt=""></button>
+            <button class="type-card" data-category="kpop"><img src="./static/images/style/record.png" alt=""></button>
+            <button class="type-card" data-category="cpop"><img src="./static/images/style/notes.png" alt=""></button>
         </div>
-        <div id="music-content" class="card-container" style="display:none;"></div>
+        <div id="music-content" hidden></div>
     </section>
-
-    <script>
-        const musicData = {
-            rnb: [
-                {
-                    name: '<a href="https://www.youtube.com/watch?v=OPN92RL6tBY" target="_blank"><i class="fa-solid fa-play"></i> Sink Into</a>',
-                    singer: 'Juggshots',
-                    genre: 'cpop/rnb'
-                },
-                {
-                    name: '<a href="https://www.youtube.com/watch?v=O9T385SowTk" target="_blank"><i class="fa-solid fa-play"></i> 零距离的思念</a>',
-                    singer: 'TINY7',
-                    genre: 'cpop/rnb'
-                },
-                {
-                    name: '<a href="https://www.youtube.com/watch?v=gZJbR0JL638&list=RDgZJbR0JL638" target="_blank"><i class="fa-solid fa-play"></i> 放大</a>',
-                    singer: 'Ziwei Xu',
-                    genre: 'cpop/rnb'
-                },
-                {
-                    name: '<a href="https://www.youtube.com/watch?v=vfyqAkT4uDU&list=RDvfyqAkT4uDU" target="_blank"><i class="fa-solid fa-play"></i> LAST GOODBYE</a>',
-                    singer: 'sunkis',
-                    genre: 'pop/rnb'
-                },
-                {
-                    name: '<a href="https://www.youtube.com/watch?v=XhUXUYEwYf0&list=RDXhUXUYEwYf0" target="_blank"><i class="fa-solid fa-play"></i> 漫步香港 1999</a>',
-                    singer: 'Bruce Allen',
-                    genre: 'cpop/rnb'
-                },
-                {
-                    name: '<a href="https://www.youtube.com/watch?v=JYhjvKpd1II" target="_blank"><i class="fa-solid fa-play"></i> 下过的一场雨</a>',
-                    singer: '廖泽蓝',
-                    genre: 'cpop/rnb'
-                }
-            ],
-            kpop: [
-                {
-                    name: '<a href="https://youtube.com/playlist?list=PLxA687tYuMWh-Ib4NLklkOMy_2Ig-1XNY&si=BOIFx8wOnRHmnpFL" target="_blank"><i class="fa-solid fa-play"></i> rosie </a>',
-                    singer: 'ROSÉ',
-                    genre: 'kpop'
-                },
-                {
-                    name: '<a href="https://www.youtube.com/watch?v=e2OpbOv_JiQ&list=RDe2OpbOv_JiQ" target="_blank"><i class="fa-solid fa-play"></i> What You Want</a>',
-                    singer: 'CORTIS',
-                    genre: 'kpop'
-                },
-                {
-                    name: '<a href="https://www.youtube.com/watch?v=JkEeQK3yNv8&list=RDJkEeQK3yNv8" target="_blank"><i class="fa-solid fa-play"></i> PEACH GELATO</a>',
-                    singer: 'TWICE',
-                    genre: 'kpop'
-                },
-                {
-                    name: '<a href="https://www.youtube.com/watch?v=1P8BbTY8gWo" target="_blank"><i class="fa-solid fa-play"></i> MY WAY</a>',
-                    singer: 'KATSEYE',
-                    genre: 'kpop'
-                }
-            ],
-            cpop: [
-                {
-                    name: '<a href="https://www.youtube.com/watch?v=Rk4CsJ9X_tU&list=RDRk4CsJ9X_tU" target="_blank"><i class="fa-solid fa-play"></i> 你最近还好吗</a>',
-                    singer: 'Lil Ghost',
-                    genre: 'cpop/rap'
-                },
-                {
-                    name: '<a href="https://www.youtube.com/watch?v=i7c9YeHj-Ys" target="_blank"><i class="fa-solid fa-play"></i> 小宇</a>',
-                    singer: 'Lan Xinyu (cover)',
-                    genre: 'cpop'
-                },
-                {
-                    name: '<a href="https://www.youtube.com/watch?v=sMWRdxF05-8" target="_blank"><i class="fa-solid fa-play"></i> 茫</a>',
-                    singer: 'Runqi Li',
-                    genre: 'cpop'
-                },
-                {
-                    name: '<a href="https://www.youtube.com/watch?v=7HYcDejCQcc" target="_blank"><i class="fa-solid fa-play"></i> Only One</a>',
-                    singer: 'G.E.M',
-                    genre: 'cpop'
-                },
-                {
-                    name: '<a href="https://www.youtube.com/watch?v=33rdx577PxY" target="_blank"><i class="fa-solid fa-play"></i> Too Smart</a>',
-                    singer: 'Cheer Chen',
-                    genre: 'cpop'
-                },
-                {
-                    name: '<a href="https://www.youtube.com/watch?v=BP5v0iPQFp4" target="_blank"><i class="fa-solid fa-play"></i> 假装快乐</a>',
-                    singer: '呆呆破',
-                    genre: 'cpop'
-                },
-                {
-                    name: '<a href="https://www.youtube.com/watch?v=9J_NxeC-NeE" target="_blank"><i class="fa-solid fa-play"></i> Season of Loneliness</a>',
-                    singer: 'David Tao',
-                    genre: 'cpop/ballad'
-                },
-                {
-                    name: '<a href="https://www.youtube.com/watch?v=GC-_tWEUIH8&list=RDGC-_tWEUIH8" target="_blank"><i class="fa-solid fa-play"></i> Follow</a>',
-                    singer: '梨冻紧 & Wiz_H',
-                    genre: 'cpop/rap'
-                }
-            ]
-        };
-
-        function showMusicCategory(category) {
-            const typesDiv = document.getElementById('music-types');
-            const contentDiv = document.getElementById('music-content');
-            typesDiv.style.display = 'none';
-            contentDiv.style.display = 'block';
-            contentDiv.innerHTML = '';
-
-            const backBtn = document.createElement('button');
-            backBtn.innerHTML = '<i class="fa-solid fa-chevron-left"></i> Back to categories';
-            backBtn.className = 'back-btn';
-            backBtn.onclick = () => {
-                contentDiv.style.display = 'none';
-                typesDiv.style.display = 'flex';
-            };
-            contentDiv.appendChild(backBtn);
-
-            const wrapper = document.createElement('div');
-            wrapper.className = 'card-container';
-            contentDiv.appendChild(wrapper);
-
-            musicData[category].forEach(item => {
-                const card = document.createElement('div');
-                card.className = 'card';
-                card.innerHTML = `
-                <h3>${item.name}</h3>
-                <p>Singer: ${item.singer}</p>
-                <p>Genre: ${item.genre}</p>
-            `;
-                wrapper.appendChild(card);
-            });
-        }
-    </script>
 
     <!-- Photo Wall -->
     <section id="photo-wall">
         <h2>Photo Wall</h2>
+        <!-- Use YYYY-MM-DD in datetime so the year filters update automatically. -->
         <div class="photo-container">
             <details class="photo-card">
                 <summary>
-                    <img src="static/images/photo_wall/hs_grad.png" alt="High school graduation">
-                    <p>HS Graduation <i class="fa-solid fa-chevron-down"></i></p>
+                    <img loading="lazy" src="static/images/photo_wall/hs_grad.png" alt="High school graduation">
+                    <span class="photo-name">HS Graduation</span>
+                    <time datetime="2023-06-12">2023.06.12</time>
                 </summary>
                 <div class="photo-detail">
                     <p>Not the most ideal angle for a pic, but turned out alright. Honestly, all I was thinking in the
                         moment was 'DO NOT TRIP!' and I didn't even notice the camera.</p>
-                    <p>Date: 06-12-2023</p>
                 </div>
             </details>
 
             <details class="photo-card">
                 <summary>
-                    <img src="static/images/photo_wall/santa_monica.jpg" alt="Santa Monica beach">
-                    <p>Santa Monica, CA <i class="fa-solid fa-chevron-down"></i></p>
+                    <img loading="lazy" src="static/images/photo_wall/santa_monica.jpg" alt="Santa Monica beach">
+                    <span class="photo-name">Santa Monica, CA</span>
+                    <time datetime="2023-12-22">2023.12.22</time>
                 </summary>
                 <div class="photo-detail">
                     <p>The ocean in Cali is so healing. A seagull photobombed right as I captured.</p>
-                    <p>Date: 12-22-2023</p>
                 </div>
             </details>
 
             <details class="photo-card">
                 <summary>
-                    <img src="static/images/photo_wall/vanderbilt.jpg" alt="Long Island">
-                    <p>Vanderbilt Museum <i class="fa-solid fa-chevron-down"></i></p>
+                    <img loading="lazy" src="static/images/photo_wall/vanderbilt.jpg" alt="Long Island">
+                    <span class="photo-name">Vanderbilt Museum</span>
+                    <time datetime="2024-08-10">2024.08.10</time>
                 </summary>
                 <div class="photo-detail">
                     <p>This was our 1-day NY trip. It was a damn HOTTT day.</p>
-                    <p>Date: 08-10-2024</p>
                 </div>
             </details>
 
             <details class="photo-card">
                 <summary>
-                    <img src="static/images/photo_wall/blackpink.png" alt="Blackpink concert">
-                    <p>Blackpink Concert <i class="fa-solid fa-chevron-down"></i></p>
+                    <img loading="lazy" src="static/images/photo_wall/blackpink.png" alt="Blackpink concert">
+                    <span class="photo-name">Blackpink Concert</span>
+                    <time datetime="2025-07-26">2025.07.26</time>
                 </summary>
                 <div class="photo-detail">
                     <p>The opening stage—I was so hyped. If you look closer at audience, it's kinda funny how everyone's
                         got their arms up.</p>
-                    <p>Date: 07-26-2025</p>
                 </div>
             </details>
 
             <details class="photo-card">
                 <summary>
-                    <img src="static/images/photo_wall/quebec.png" alt="The Globin Red Door">
-                    <p>Québec City, CA <i class="fa-solid fa-chevron-down"></i></p>
+                    <img loading="lazy" src="static/images/photo_wall/quebec.png" alt="The Globin Red Door">
+                    <span class="photo-name">Québec City, CA</span>
+                    <time datetime="2025-11-26">2025.11.26</time>
                 </summary>
                 <div class="photo-detail">
                     <p>The red door that appeared in the k-drama "The Globin."</p>
-                    <p>Date: 11-26-2025</p>
                 </div>
             </details>
 
             <details class="photo-card">
                 <summary>
-                    <img src="static/images/photo_wall/soho.png" alt="New York SoHo">
-                    <p>SoHo <i class="fa-solid fa-chevron-down"></i></p>
+                    <img loading="lazy" src="static/images/photo_wall/soho.png" alt="New York SoHo">
+                    <span class="photo-name">SoHo</span>
+                    <time datetime="2026-03-08">2026.03.08</time>
                 </summary>
                 <div class="photo-detail">
                     <p>Leather jacket + sunglasses = SoHo approved
                         <br>City girl mode: ON </p>
-                    <p>Date: 03-08-2026</p>
                 </div>
             </details>
         </div>
@@ -616,7 +288,7 @@
 
     <!-- 页脚 -->
     <footer>
-        &copy; <script>document.write(new Date().getFullYear())</script> blu's personal web
+        &copy; <span id="copyright-year"></span> blu's personal web
     </footer>
 
 </body>

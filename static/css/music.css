@@ -1,0 +1,88 @@
+/* Record shop */
+#music [hidden] { display: none; }
+#music-types small { display: block; font-size: 12px; font-weight: 400; color: #506075; }
+#music-types .type-card:hover img { transform: rotate(-10deg); }
+#music-types img { transition: transform .25s; }
+.records {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 16px;
+}
+.record-link {
+    --paper: #eff6ff;
+    --edge: #bdd4ef;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--paper);
+    border: 1px solid var(--edge);
+    border-radius: 16px;
+    padding: 14px;
+    color: var(--text);
+    text-decoration: none;
+    box-shadow: 0 3px var(--edge);
+    transition: transform .2s;
+}
+.record-link[data-category="kpop"] { --paper: #fff2e8; --edge: #efd0b6; }
+.record-link[data-category="cpop"] { --paper: #f5f1ff; --edge: #dcd1f2; }
+/* The rotating record sits behind the sleeve. music.js selects the artwork with --cover. */
+.sleeve { flex: 0 0 84px; position: relative; height: 64px; }
+.sleeve::before, .sleeve::after {
+    content: '';
+    position: absolute;
+    image-rendering: pixelated;
+}
+.sleeve::before {
+    width: 64px;
+    height: 64px;
+    right: 0;
+    background: url(../images/style/record.png) center / 115%;
+}
+.sleeve::after {
+    inset: 0 auto 0 0;
+    width: 64px;
+    background: url(../images/style/sleeves.png) var(--cover) / 600% 300%;
+    border-radius: 5px;
+    box-shadow: 2px 2px 4px #253e5033;
+}
+.track { flex: 1; overflow-wrap: anywhere; font-size: 13px; color: #526075; }
+.track strong { display: block; font-size: 15px; color: var(--text); }
+.track small { display: block; font-size: 12px; }
+.listen {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #347959;
+}
+.listen::before {
+    content: '';
+    width: 10px;
+    height: 14px;
+    margin-left: 3px;
+    background: white;
+    clip-path: polygon(0 0,40% 0,40% 15%,70% 15%,70% 30%,100% 30%,100% 70%,70% 70%,70% 85%,40% 85%,40% 100%,0 100%);
+}
+.record-link:is(:hover,:focus-visible) { transform: translateY(-2px); }
+.record-link:is(:hover,:focus-visible) .sleeve::before { animation: spin-disc 3s linear infinite; }
+@keyframes spin-disc { to { rotate: 1turn; } }
+
+@media (max-width: 650px) {
+    .records { gap: 10px; }
+    .record-link { padding: 8px 10px; }
+    .track small { display: inline; }
+    .track small::before { content: " · "; }
+}
+
+.record-link { font: inherit; text-align: left; cursor: pointer; }
+.record-link[aria-current] { outline: 2px solid #347959; }
+.record-link[aria-current] .listen::before {
+    clip-path: none;
+    margin: 0;
+    background: url(../images/style/notes.png) center / contain no-repeat;
+    filter: brightness(0) invert(1);
+    width: 20px;
+    height: 20px;
+}

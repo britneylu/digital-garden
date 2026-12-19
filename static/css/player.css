@@ -1,0 +1,53 @@
+.garden-player {
+    position: fixed;
+    z-index: 100;
+    right: 14px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    width: min(410px, calc(100% - 28px));
+    max-height: 88dvh;
+    overflow: auto;
+    padding: 8px 10px 10px;
+    background: #eff9ec;
+    border: 2px solid #82b39b;
+    border-radius: 18px;
+    box-shadow: 0 4px #518268, 0 10px 28px #193e5833;
+}
+.deck-bar, .deck-tools { display: flex; align-items: center; gap: 6px; }
+.deck-bar { margin-bottom: 6px; }
+.deck-bar img { image-rendering: pixelated; animation: spin-disc 6s linear infinite; }
+.deck-bar strong {
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 14px;
+}
+.garden-player button {
+    min-width: 32px;
+    min-height: 34px;
+    background: transparent;
+    color: #24583f;
+    font: inherit;
+    font-size: 22px;
+    border: 0;
+    border-radius: 10px;
+    cursor: pointer;
+}
+.player-screen iframe { display: block; width: 100%; border: 0; }
+.deck-tools { flex-wrap: wrap; }
+.player-screen:not([hidden]) + .deck-tools { margin-top: 8px; }
+.deck-tools button {
+    padding: 4px 9px;
+    background: #fffef4;
+    box-shadow: 0 2px #bdd9c6;
+    font-size: 13px;
+    font-weight: 600;
+}
+.garden-player button:hover { background: #d5eddd; }
+.deck-tools a { margin-left: auto; color: #286854; font-size: 12px; }
+/* Reserve scrolling space so the fixed player cannot permanently cover the last photo or footer. */
+body:has(.garden-player:not([hidden])) { padding-bottom: min(88dvh, 440px); }
+@media (max-width: 480px) {
+    .garden-player { right: 4px; width: calc(100% - 8px); padding: 6px; }
+    .deck-tools button { padding-inline: 6px; }
+}

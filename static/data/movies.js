@@ -1,0 +1,115 @@
+// Category keys match the movie buttons. Country codes match the labels in card-filters.js.
+const movieData = {
+    // Use five filled or empty stars per rating. Poster paths are relative to the HTML page.
+    tv: [
+        {
+            name: localized("爱你", "The Best Thing"),
+            country: "CN",
+            rating: "★★★★★",
+            comment: localized("我的人生剧！非常治愈的一部。颜值就不用我多说了吧，好看的人在一起cp感绝对upup。推荐大家都去看。", "My all-time favorite drama! So healing, and the cast chemistry is unbeatable."),
+            img: "./static/images/ying_shi/ai_ni_img.png",
+        },
+        {
+            name: "The Residence",
+            country: "US",
+            rating: "★★★★☆",
+            comment: localized("剧情十分紧凑环环紧扣但超搞笑的。你绝对猜不到结局。", "Tightly written, suspenseful but hilarious. You’ll never guess the ending."),
+            img: "./static/images/ying_shi/the_residence.jpeg",
+        },
+        {
+            name: localized("苦尽甘来遇见你", "When Life Gives You Tangerines"),
+            country: "KR",
+            rating: "★★★★★",
+            comment: localized("不是很喜欢年代剧但是这部真的很精彩很真实，演员演技在线。每一集我的眼睛就跟开了水龙头一样。", "Not usually into period dramas, but this one was well written. I cried every episode."),
+            img: "./static/images/ying_shi/when_life_gives_you_tangerines.png",
+        },
+        {
+            name: localized("难哄", "The First Frost"),
+            country: "CN",
+            rating: "★★★☆☆",
+            comment: localized("只能说如果不是冲着白敬亭和章若楠，我早就弃剧了。剧情实在是有点拉垮，男女主都不长嘴。", "If not for the leads, I would’ve dropped it. Plot is weak, both characters lack communication."),
+            img: "./static/images/ying_shi/nan_hong.png",
+        },
+        {
+            name: "The White Lotus",
+            country: "US",
+            rating: "★★★★☆",
+            comment: localized("挺好看的就是ummm尺度有点大。每一季的片头都很魔性哈。超喜欢Tanya这个角色，傻傻的富婆。", "Great show, the intro theme is addictive. Tanya is my fave—chaotic rich woman energy."),
+            img: "./static/images/ying_shi/the_white_lotus.jpg",
+        },
+        {
+            name: localized("九重紫", "Blossom"),
+            country: "CN",
+            rating: "★★★★★",
+            comment: localized("还得是将军。豹豹猫猫99！", "The General wins it all. Iconic."),
+            img: "./static/images/ying_shi/jiu_chon_zi.jpeg",
+        },
+        {
+            name: localized("锦月如歌", "Legend of The Female General"),
+            country: "CN",
+            rating: "★★★★★",
+            comment: localized("我喜欢月亮，月亮不知道。", "I love the moon, but the moon doesn’t know."),
+            img: "./static/images/ying_shi/jin_yue_ru_ge.png",
+        },
+        {
+            name: localized("许我耀眼", "Love's Ambition"),
+            country: "CN",
+            rating: "★★★★☆",
+            comment: localized("好看好看！但前半部分比后半好看多了。许妍和姥姥的剧情每次都会让我爆哭555。", "Really recommend this! The first half is def more interesting than the second half tho."),
+            img: "./static/images/ying_shi/xu_wo_yao_yan.jpg",
+        },
+    ],
+    movie: [
+        {
+            name: localized("消失的她", "Lost in the Stars"),
+            country: "CN",
+            rating: "★★★★☆",
+            comment: localized("结局真的意想不到，吓鼠我了。", "The ending was shocking—I did not see that coming."),
+            img: "./static/images/ying_shi/xiao_shi_de_ta.png",
+        },
+        {
+            name: localized("你好，李焕英", "Hi, Mom"),
+            country: "CN",
+            rating: "★★★☆☆",
+            comment: localized("个人觉得一般。就是最后的半个小时偷走了我的眼泪。", "Felt average overall, but the last 30 minutes made me cry."),
+            img: "./static/images/ying_shi/ni_hao_li_huan_ying.jpg",
+        },
+        {
+            name: localized("孤注一掷", "No More Bets"),
+            country: "CN",
+            rating: "★★★★☆",
+            comment: localized("阿才最后帮安娜逃走哪里真的很帅，诈骗片里搞纯爱。", "Loved the scene where Cai helped Anna escape. A fraud thriller with a hint of romance."),
+            img: "./static/images/ying_shi/gu_zhu_yi_zhi.jpg",
+        },
+    ],
+    show: [
+        {
+            name: localized("花儿与少年·丝路季", "Divas Hit the Road: Silk Road"),
+            country: "CN",
+            rating: "★★★★★",
+            comment: localized("这就是群像的魅力！", "The group dynamics is crazy good!"),
+            img: "./static/images/ying_shi/hua_shao_img.jpg",
+        },
+        {
+            name: localized("女子推理社", "Sherlock"),
+            country: "CN",
+            rating: "★★★★★",
+            comment: localized("每个案例都是生活中真实存在的。每期都能体现出女性的力量。", "Each case is based on real-life issues. Women’s strength shines every episode."),
+            img: "./static/images/ying_shi/nv_zhi_tui_li_she.png",
+        },
+        {
+            name: localized("心动的信号", "Heart Signal"),
+            country: "CN",
+            rating: "★★★★☆",
+            comment: localized("一季不落的恋综，节目组老爱剪三角恋。但最近磕上了乐远cp。我的cp必须是真的！", "Never missed a season. Too many love triangles, but I recently I have benn shipping LeYuan CP to much. They must be real!"),
+            img: "./static/images/ying_shi/xin_dong_de_xin_hao.png",
+        },
+        {
+            name: localized("Biong Biong地球游戏厅", "Earth Arcade"),
+            country: "KR",
+            rating: "★★★★★",
+            comment: localized("这是我看过最好看的韩综！每期我都像个傻子一样爆笑。每次到随舞环节我都震撼，怎么能这么齐，四个人都是使不完的牛劲。", "Funniest Korean variety show ever! I laugh like a fool every episode. The random dance challenge is always insane."),
+            img: "./static/images/ying_shi/biong_biong.png",
+        },
+    ],
+};

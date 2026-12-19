@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 40" shape-rendering="crispEdges">
+  <defs>
+    <g id="flower">
+      <path fill="#498563" d="M-1 0h2v16h-2zM1 9h2V7h5v3H6v2H1zM-1 7h-3V5h-4v3h2v2h5z"/>
+      <path fill="currentColor" d="M-2-6h4v2h2v2h2v4H4v2H2v2h-4V4h-2V2h-2v-4h2v-2h2z"/>
+      <path fill="#fff6b3" d="M-2-2h4v4h-4z"/>
+    </g>
+  </defs>
+  <path fill="#c9e6cb" d="M6 36h52v2H6z"/>
+  <use href="#flower" x="18" y="14" color="#ee8990"/>
+  <use href="#flower" x="32" y="7" color="#ffb949"/>
+  <use href="#flower" x="46" y="13" color="#aa99da"/>
+  <path fill="#a4553c" d="M10 21h44v6h-3v9H13v-9h-3z"/>
+  <path fill="#e58c61" d="M12 22h40v3H12zm3 6h34v7H15z"/>
+  <path fill="#ffbe86" d="M13 22h34v1H13zm3 6h2v6h-2z"/>
+  <path fill="#ecad39" d="M5 10h1v2h2v1H6v2H5v-2H3v-1h2zm52-6h1v2h2v1h-2v2h-1V7h-2V6h2z"/>
+</svg>

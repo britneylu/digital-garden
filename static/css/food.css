@@ -1,0 +1,101 @@
+/* Picnic menu */
+.beli-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 20px;
+    padding: 4px 15px 4px 10px;
+    background: #fff1cc;
+    border: 1px solid #e6bb78;
+    border-radius: 12px;
+    box-shadow: 0 3px #efd29d;
+    font-size: 14px;
+    font-weight: 600;
+    color: #70422e;
+    text-decoration: none;
+}
+.beli-link:hover { background: #ffe8ac; }
+/* The picnic strip has seven icons. Each dish sets its own offset and the final icon is the Beli basket. */
+.beli-link::before, .food-icon {
+    content: '';
+    display: block;
+    width: 48px;
+    aspect-ratio: 1;
+    background: url(../images/style/picnic.png) var(--dish, 100%) center / 700% 100% no-repeat;
+    image-rendering: pixelated;
+    transition: transform .2s;
+}
+.beli-link::before { width: 32px; }
+.beli-link:hover::before, .food-note:hover .food-icon { transform: translateY(-3px) rotate(-6deg); }
+.picnic {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 20px 16px;
+}
+.food-note {
+    --check: #ef846a66;
+    background: #fffef8;
+    border: 1px solid #e5dfcb;
+    border-radius: 16px;
+    padding: 0 16px 15px;
+    box-shadow: 0 4px #efe9d9;
+    overflow-wrap: anywhere;
+}
+.food-note:nth-child(3n+2) { --check: #76b79666; }
+.food-note:nth-child(3n) { --check: #f3b54177; }
+.food-note::before {
+    content: '';
+    display: block;
+    height: 16px;
+    border-radius: 15px 15px 0 0;
+    margin: 0 -16px 12px;
+    background: repeating-linear-gradient(90deg,var(--check) 0 8px,transparent 8px 16px),
+                linear-gradient(var(--check) 50%,transparent 50%);
+}
+.food-heading { display: flex; align-items: center; gap: 10px; }
+.food-icon { flex: none; }
+.food-heading h3 { font-size: 16px; margin: 0; }
+.food-heading a { color: var(--text); text-decoration: none; }
+.food-heading a:hover { text-decoration: underline; }
+.food-heading i { color: #347959; font-size: 12px; }
+.food-details {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    padding: 10px 0;
+    border-bottom: 1px dashed #ddd5be;
+    font-size: 13px;
+    color: #52645e;
+}
+.food-details .pixel-rating { margin: 0; }
+.food-note p { font-size: 14px; margin: 10px 0 0; color: #52605f; }
+@media(max-width: 850px) {
+    .picnic { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media(max-width: 560px) {
+    .picnic { grid-template-columns: 1fr; gap: 16px; }
+    .food-icon { width: 40px; }
+}
+
+@media (max-width: 650px) {
+    #food { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; }
+    #food h2 { margin-right: 10px; }
+    #food .card-filters, .picnic { grid-column: 1 / -1; }
+    .beli-link { margin-bottom: 10px; padding: 3px 9px; font-size: 13px; }
+    .beli-link::before { width: 28px; }
+    .picnic {
+        display: flex;
+        gap: 12px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding: 2px 2px 9px;
+        scrollbar-width: thin;
+        scrollbar-color: #94ba97 transparent;
+    }
+    .food-note { flex: 0 0 min(84%, 300px); scroll-snap-align: start; padding-bottom: 10px; }
+    .food-note::before { margin-bottom: 6px; height: 12px; }
+    .food-icon { width: 34px; }
+    .food-details { padding: 5px 0; }
+    .food-note p { margin-top: 6px; font-size: 13px; }
+}

@@ -1,0 +1,92 @@
+/* About the garden */
+body:has(.modal[open]) { overflow: hidden; }
+.modal {
+    width: min(540px, 92vw);
+    max-height: 90dvh;
+    padding: 0;
+    border: none;
+    border-radius: 20px;
+    color: var(--text);
+    background: #fffdf6;
+    box-shadow: 0 5px #bcdbbc, 0 18px 60px #112e4155;
+    overscroll-behavior: contain;
+}
+.modal::backdrop { background: #18354899; backdrop-filter: blur(4px); }
+.modal[open] { animation: modalIn .2s ease; }
+@keyframes modalIn {
+    from { opacity: 0; transform: translateY(10px); }
+}
+.modal-content { padding: 0 24px 18px; font-size: 14px; }
+.about-banner {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    margin: 0 -24px 16px;
+    padding: 22px 44px 0;
+    height: 126px;
+    background: #a7dcff url(../images/style/meadow.png) center bottom / 100% 100% no-repeat;
+    image-rendering: pixelated;
+    text-align: center;
+}
+.about-banner h2 { margin: 0; font-size: 22px; line-height: 1.3; color: #193e58; }
+.about-banner small { display: block; font-size: 13px; font-weight: 400; }
+.close {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 12px;
+    background: #fffef4;
+    color: #24583f;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: 0 3px #335e7033;
+}
+.close:hover { background: #e5f7dd; }
+.modal-content p { margin: 10px 0; }
+.garden-index { list-style: none; margin: 12px 0; padding: 0; }
+.garden-index a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 39px;
+    padding: 5px 10px;
+    color: inherit;
+    border-radius: 10px;
+    text-decoration: none;
+}
+.garden-index li:nth-child(odd) a { background: #eef6e9; }
+.garden-index li a:hover, .garden-index a:focus-visible { background: #ffedc9; text-decoration: underline; }
+/* Match icons to section links so changing the list order keeps each icon with its label. */
+.garden-index a::before {
+    content: '';
+    flex: 0 0 26px;
+    height: 26px;
+    background: center / contain no-repeat;
+    image-rendering: pixelated;
+}
+.garden-index [href="#movies"]::before { background-image: url(../images/style/television.png); }
+.garden-index [href="#quotes"]::before { background-image: url(../images/style/bloom.svg); }
+.garden-index [href="#food"]::before { background: url(../images/style/picnic.png) right center / 700% 100%; }
+.garden-index [href="#music"]::before { background-image: url(../images/style/record.png); }
+.garden-index [href="#photo-wall"]::before { background-image: url(../images/style/camera.svg); }
+.about-project { padding: 10px 0; border-block: 1px dashed #c8d9c3; }
+.about-project summary { color: #286854; font-weight: 600; cursor: pointer; }
+.about-project ul { margin: 0; padding-left: 20px; }
+.modal-content blockquote {
+    margin: 14px 0 0;
+    padding: 14px 88px 14px 14px;
+    border-radius: 12px;
+    color: #724821;
+    background: #fff1ce url(../images/style/flower-box.svg) right 10px bottom 3px / 72px auto no-repeat;
+}
+@media(max-width: 520px), (max-height: 520px) {
+    .modal-content { padding: 0 14px 14px; }
+    .about-banner { margin: 0 -14px 12px; height: 104px; padding: 14px 46px 0; }
+    .about-banner h2 { font-size: 18px; }
+}
+@media(max-height: 420px) {
+    .about-banner { position: relative; }
+}

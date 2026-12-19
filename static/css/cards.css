@@ -1,0 +1,138 @@
+/* ---- BACK BUTTON ---- */
+.back-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    margin-bottom: 18px;
+    border: 1px solid #b5d6be;
+    border-radius: 12px;
+    background: #eff9ec;
+    box-shadow: 0 3px #bfdcc4;
+    color: #286854;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color var(--transition), transform var(--transition);
+}
+.back-btn::before {
+    content: '';
+    width: 24px;
+    height: 16px;
+    background: url(../images/style/sprout.svg) center / contain no-repeat;
+    transform-origin: bottom;
+    transition: transform var(--transition);
+}
+.back-btn:hover { background: #e1f4df; }
+.back-btn:hover::before { transform: rotate(-12deg); }
+.back-btn:active { transform: translateY(2px); box-shadow: 0 1px #bfdcc4; }
+.back-btn:focus-visible { outline: 2px solid #347959; outline-offset: 4px; }
+
+/* ---- CARD CONTAINER ---- */
+.card-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 16px;
+}
+
+/* Food and movie cards share the same star sprite and empty-star treatment. */
+.pixel-rating { display: flex; gap: 3px; margin: 6px 0 8px; }
+.pixel-rating span { width: 16px; height: 16px; background: url(../images/style/star.svg) center / contain; }
+.pixel-rating .empty { filter: grayscale(1); opacity: .35; }
+
+.type-card {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 22px 3%;
+    border-radius: 18px;
+    border: 1px solid #253e5014;
+    box-shadow: 0 3px 0 #253e501a;
+    background: #e1effd;
+    color: inherit;
+    font: inherit;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform .2s, box-shadow .2s;
+}
+.type-card:nth-child(2) { background: #ffe8d7; }
+.type-card:nth-child(3) { background: #e9e4fa; }
+.type-card img { width: 48px; height: 48px; image-rendering: pixelated; }
+@media (hover: hover) {
+    .type-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 0 #253e5024;
+    }
+}
+.type-card:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+.type-card:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #253e501a;
+    transition-duration: .06s;
+}
+
+.card, .quote-card, .photo-card { width: auto; overflow-wrap: anywhere; }
+
+@media(max-width: 900px) {
+    .type-card { flex-direction: column; padding: 13px 4px; gap: 4px; }
+}
+
+@media (max-width: 650px) {
+    .type-card { font-size: 14px; padding: 8px 3px; gap: 2px; }
+    .type-card img { width: 30px; height: 30px; }
+    .card-container { gap: 9px; }
+}
+
+.card-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+.card-filters button {
+    padding: 7px 14px;
+    border: 1px solid #b5d6be;
+    border-radius: 12px;
+    box-shadow: 0 3px #bfdcc4;
+    background: #fffef4;
+    color: #286854;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.card-filters button:enabled:hover { background: #e1f4df; }
+.card-filters button[aria-pressed="true"]:enabled {
+    background: #347959;
+    color: white;
+    border-color: #347959;
+    box-shadow: 0 2px #20553f;
+}
+.card-filters button:disabled {
+    color: #68736d;
+    background: #f1f2ed;
+    border-color: #dfe3da;
+    box-shadow: none;
+    cursor: default;
+}
+
+@media (max-width: 650px) {
+    .card-filters { gap: 7px; margin-bottom: 12px; }
+    .card-filters button { padding: 7px 9px; font-size: 13px; }
+}
+
+@media (max-width: 480px) {
+    .card-filters {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding: 2px 2px 6px;
+        margin-bottom: 6px;
+        scrollbar-width: thin;
+    }
+    .card-filters button { flex: none; }
+}
