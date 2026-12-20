@@ -3,6 +3,12 @@ const musicData = {
     // The group controls filtering. The genre field is display text and may differ by language.
     rnb: [
         {
+            spotify: "track/3BDhYRwYLQ5qKL34WH6T1D",
+            name: "红线",
+            singer: "邹沛沛 & Pank",
+            genre: localized("流行/R&B", "C-Pop/R&B"),
+        },
+        {
             spotify: "track/08iekJvfH4UcK23ojGHf1Z",
             name: localized("沦陷 (Sink Into)", "Sink Into"),
             singer: "Juggshots",
@@ -67,6 +73,12 @@ const musicData = {
     ],
     cpop: [
         {
+            spotify: "track/3m5oB9mGizgQ2EUryxMktR",
+            name: "就要活得不懂艺术",
+            singer: localized("汪苏泷", "Silence Wang"),
+            genre: localized("流行", "C-Pop"),
+        },
+        {
             spotify: "track/1tLtR3brp1UgskCM8AbLEX",
             name: "你最近还好吗",
             singer: localized("小鬼", "Lil Ghost"),
@@ -113,6 +125,32 @@ const musicData = {
             name: "Follow",
             singer: localized("梨冻紧 & 张子豪", "梨冻紧 & Wiz_H"),
             genre: localized("流行/说唱", "C-Pop/rap"),
+        },
+    ],
+    pop: [
+        {
+            spotify: "track/5JbnupagBhD0AanbkCELdH",
+            name: "nowhere, nobody",
+            singer: "Ariana Grande",
+            genre: "Pop",
+        },
+        {
+            spotify: "track/6F2r4HgpJnvKDmkN6JEN6J",
+            name: "As I Am (feat. Khalid)",
+            singer: "Justin Bieber",
+            genre: "Pop",
+        },
+        {
+            spotify: "track/3iLBFgaQJ94iarMgzrTuWb",
+            name: "I Don’t Think That I Like Her",
+            singer: "Charlie Puth",
+            genre: "Pop",
+        },
+        {
+            spotify: "track/5xwfOxYjYjICPJOdqq93RS",
+            name: "Dangerously",
+            singer: "Charlie Puth",
+            genre: "Pop",
         },
     ],
 };

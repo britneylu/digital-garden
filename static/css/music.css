@@ -1,5 +1,7 @@
 /* Record shop */
 #music [hidden] { display: none; }
+#music-types [data-category="pop"] { background: #d7efdf; }
+.record-link[data-category="pop"] { --paper: #eff9ec; --edge: #b8ddc6; }
 #music-types small { display: block; font-size: 12px; font-weight: 400; color: #506075; }
 #music-types .type-card:hover img { transform: rotate(-10deg); }
 #music-types img { transition: transform .25s; }

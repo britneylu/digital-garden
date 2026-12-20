@@ -1,7 +1,7 @@
 const musicTypes = document.getElementById('music-types');
 const musicShelf = document.getElementById('music-content');
 const musicEnglish = document.documentElement.lang === 'en';
-const musicLabels = { all: musicEnglish ? 'All' : '全部', rnb: 'R&B', kpop: 'K-Pop', cpop: 'C-Pop' };
+const musicLabels = { all: musicEnglish ? 'All' : '全部', rnb: 'R&B', kpop: 'K-Pop', cpop: 'C-Pop', pop: 'Pop' };
 const records = document.createElement('div');
 records.className = 'records';
 let sleeve = 0;

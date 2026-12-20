@@ -3,6 +3,13 @@ const movieData = {
     // Use five filled or empty stars per rating. Poster paths are relative to the HTML page.
     tv: [
         {
+            name: localized("今天是太阳雨", "Sunshine Through the Rain"),
+            country: "CN",
+            rating: "★★★★★",
+            comment: localized("猫的树yyds！剧情一点也不拖拉。拍的巨好。", "Plot is well written. All the scenaries are amazing."),
+            img: "./static/images/ying_shi/jin_tian_shi_tai_yang_yu.png",
+        },
+        {
             name: localized("爱你", "The Best Thing"),
             country: "CN",
             rating: "★★★★★",
@@ -61,6 +68,13 @@ const movieData = {
     ],
     movie: [
         {
+            name: localized("给阿嬷的情书", "Dear You"),
+            country: "CN",
+            rating: "★★★★★",
+            comment: localized("半夜给我哭的稀里哗啦的。真的有人看这部不哭的吗。南枝你真的太好了，做人要有情有义。无声的情义最感人！", "A very emotional movie about family and love. Literally bawled my eyes out. Silent loyalty is such a touching point."),
+            img: "./static/images/ying_shi/gei_a_ma_de_qing_shu.png",
+        },
+        {
             name: localized("消失的她", "Lost in the Stars"),
             country: "CN",
             rating: "★★★★☆",
@@ -83,6 +97,13 @@ const movieData = {
         },
     ],
     show: [
+        {
+            name: localized("现在就出发", "Natural High"),
+            country: "CN",
+            rating: "★★★★★",
+            comment: localized("你昨天莫事吧？Hold son but wanna ten.", "Hold son but wanna ten. iykyk."),
+            img: "./static/images/ying_shi/xian_zai_jiu_chu_fa.png",
+        },
         {
             name: localized("花儿与少年·丝路季", "Divas Hit the Road: Silk Road"),
             country: "CN",
