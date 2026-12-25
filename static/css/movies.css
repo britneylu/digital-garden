@@ -129,3 +129,5 @@
 /* Keep the sparkler, title and cast inside the square TV screens. */
 #movie-content img[src$="/jin_tian_shi_tai_yang_yu.png"] { object-position: center 40%; }
 #movie-content img[src$="/xian_zai_jiu_chu_fa.png"] { object-position: center 47%; }
+#movie-content img[src$="/the_pitt.jpg"] { object-position: center 37%; }
+.tv-notes time { display: block; margin: 3px 0; font-size: 12px; color: #52645e; }

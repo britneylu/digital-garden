@@ -12,10 +12,21 @@ function movieCard(item) {
     const poster = card.querySelector('img');
     poster.src = item.img;
     poster.alt = item.name;
-    card.querySelector('h3').textContent = item.name;
+    const title = card.querySelector('h3');
+    title.textContent = item.name;
+    if (item.premiere) {
+        const date = document.createElement('time');
+        date.dateTime = item.premiere;
+        date.textContent = localized('首播', 'Premiered') + ' · ' + item.premiere.replaceAll('-', '.');
+        title.after(date);
+    }
     card.querySelector('p').textContent = item.comment;
 
     const rating = card.querySelector('.pixel-rating');
+    if (!item.rating) {
+        rating.remove();
+        return card;
+    }
     // Only filled stars count toward the accessible score. Both kinds are drawn as pixel icons.
     const score = item.rating.split('★').length - 1;
     rating.setAttribute('aria-label', localized('评分', 'Rating') + ' ' + score + '/5');
@@ -42,7 +53,13 @@ for (const button of movieTypes.querySelectorAll('button')) {
         // Each category gets its own grid so country counts reflect only the selected category.
         const grid = document.createElement('div');
         grid.className = 'card-container';
-        grid.append(...movieData[button.dataset.category].map(movieCard));
+        const category = button.dataset.category;
+        const items = movieData[category].slice();
+        // ISO dates sort chronologically as strings. Keep undated additions at the end.
+        if (category === 'tv') {
+            items.sort((a, b) => (b.premiere || '').localeCompare(a.premiere || ''));
+        }
+        grid.append(...items.map(movieCard));
         movieContent.replaceChildren(back, grid);
         addMovieFilters(grid);
         movieTypes.hidden = true;
